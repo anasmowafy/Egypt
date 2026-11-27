@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حافظ</title>
+<meta name="theme-color" content="#1b6f8a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef3f4;--card:#fff;--ink:#10222b;--mute:#5b6d75;--nile:#1b6f8a;--gold:#f2a93b;--ok:#2e8b57;--bad:#c4452f;--line:#d5e0e3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a20;--card:#14262e;--ink:#e8f1f3;--mute:#8fa5ad;--line:#25404a;--nile:#4fb0cf}}
+:root[data-theme="dark"]{--bg:#0d1a20;--card:#14262e;--ink:#e8f1f3;--mute:#8fa5ad;--line:#25404a;--nile:#4fb0cf}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;min-height:100vh}
+.app{max-width:430px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:22px;font-weight:800;margin:4px 0 2px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.top{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:22px;font-weight:800}
+.stat span{font-size:12px;color:var(--mute)}
+.pts b{color:var(--gold)}
+.map{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer}
+.pin:focus-visible{outline:3px solid var(--gold)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.sheet h2{font-size:16px;margin:0 0 4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:4px 0}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%}
+.btn{width:100%;margin-top:10px;border:0;border-radius:12px;padding:12px;font:800 15px Cairo,Tahoma,sans-serif;background:var(--nile);color:#fff;cursor:pointer}
+.btn.gold{background:var(--gold);color:#2a1c00}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;max-width:430px;width:100%;gap:6px}
+.tab{flex:1;border:0;background:none;color:var(--mute);font:600 13px Cairo,Tahoma,sans-serif;padding:8px;border-radius:10px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.ring{display:grid;place-items:center;margin:8px 0}
+.ring svg{width:180px;height:180px}
+.ring text{font-family:Cairo,Tahoma,sans-serif}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.rw small{color:var(--mute);display:block;font-size:12px}
+.rw button{border:0;border-radius:10px;padding:8px 12px;background:var(--gold);color:#2a1c00;font:800 13px Cairo,Tahoma,sans-serif;cursor:pointer}
+.rw button:disabled{opacity:.4}
+.modal{position:fixed;inset:0;background:rgba(5,12,16,.78);display:none;place-items:center;z-index:9;padding:20px}
+.modal.on{display:grid}
+.box{background:var(--card);border-radius:20px;padding:18px;width:100%;max-width:360px;text-align:center}
+.frame{width:190px;height:190px;margin:10px auto;border:3px solid var(--gold);border-radius:18px;position:relative;overflow:hidden;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/24px 24px}
+.frame i{position:absolute;inset:0 0 auto 0;height:3px;background:var(--gold);animation:s 1.4s ease-in-out infinite alternate}
+@keyframes s{to{transform:translateY(184px)}}
+@media (prefers-reduced-motion:reduce){.frame i{animation:none;top:50%}}
+.types{display:flex;gap:8px;margin-top:10px}
+.types button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 4px;font:600 13px Cairo,Tahoma,sans-serif;cursor:pointer}
+.types button small{display:block;color:var(--gold);font-weight:800}
+.note{font-size:12px;color:var(--mute);text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1 style="display:flex;align-items:center;gap:10px"><img src="logo.svg" alt="" width="40" height="40">حافظ <small style="font-size:13px;color:var(--mute);font-weight:600">Hafez</small></h1>
+  <p class="sub">مبادرة بالتعاون مع محافظة الدقهلية — نسخة تجريبية</p>
+  <div class="top">
+    <div class="stat pts"><b id="pts">0</b><span>نقطة</span></div>
+    <div class="stat"><b id="eco">0%</b><span>حفاظك على البيئة</span></div>
+    <div class="stat"><b id="uses">0</b><span>مرة استخدام</span></div>
+  </div>
+
+  <section class="view on" id="v-map">
+    <div class="map"><svg viewBox="0 0 300 250" role="img" aria-label="خريطة الباكيتات القريبة" id="svg"></svg></div>
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <section class="view" id="v-impact">
+    <div class="sheet">
+      <h2>أثرك على البيئة</h2>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--ok)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/><text id="ringT" x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">0%</text></svg></div>
+      <div class="row"><span>نفايات تم رميها صح</span><b id="kg">0 كجم</b></div>
+      <div class="row"><span>كربون تم توفيره</span><b id="co2">0 كجم</b></div>
+      <div class="row"><span>الهدف الشهري</span><b>10 كجم</b></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-rw">
+    <div class="sheet"><h2>استبدل نقطك</h2><p class="sub" style="margin:0">عروض من محلات ومطاعم في المنصورة (أمثلة للتوضيح)</p></div>
+    <div style="height:10px"></div>
+    <div id="rwl"></div>
+  </section>
+  <p class="note">النقاط والبيانات هنا للتجربة فقط وبتتحفظ على جهازك.</p>
+</div>
+
+<nav><div role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-v="map">الباكيتات</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="impact">أثري</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="rw">المكافآت</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+
+<script>
+var BINS=[
+ {id:"MNS-014",n:"كورنيش النيل",x:70,y:60,f:35},
+ {id:"MNS-022",n:"جامعة المنصورة",x:215,y:50,f:80},
+ {id:"MNS-031",n:"ميدان الشهداء",x:120,y:150,f:55},
+ {id:"MNS-047",n:"محطة القطار",x:235,y:170,f:20},
+ {id:"MNS-052",n:"شارع الجمهورية",x:60,y:195,f:92},
+ {id:"MNS-068",n:"مستشفى الجامعة",x:180,y:215,f:48}
+];
+var ME={x:150,y:120};
+var TYPES=[{k:"بلاستيك",p:15,kg:.4,c:.9},{k:"ورق",p:10,kg:.5,c:.6},{k:"عادي",p:5,kg:.7,c:.2}];
+var RW=[{t:"خصم 10% على قهوة",s:"كافيه في وسط البلد",c:100},{t:"وجبة مجانية بعد وجبة",s:"مطعم محلي",c:250},{t:"شحن رصيد 5 جنيه",s:"شريك اتصالات",c:400}];
+var S={pts:0,kg:0,co2:0,uses:0};
+try{var d=localStorage.getItem("nz");if(d)S=JSON.parse(d)}catch(e){}
+function save(){try{localStorage.setItem("nz",JSON.stringify(S))}catch(e){}}
+var cur=null;
+var $=function(i){return document.getElementById(i)};
+function dist(b){return Math.round(Math.hypot(b.x-ME.x,b.y-ME.y)*4)}
+function col(f){return f>=85?"var(--bad)":f>=60?"var(--gold)":"var(--ok)"}
+function map(){
+ var h='<path d="M-10 120 C60 90 120 140 190 100 S290 90 320 110" fill="none" stroke="var(--nile)" stroke-width="16" opacity=".25"/>';
+ BINS.forEach(function(b,i){
+  h+='<g class="pin" tabindex="0" role="button" aria-label="باكيت '+b.n+'" data-i="'+i+'"><circle cx="'+b.x+'" cy="'+b.y+'" r="'+(cur===i?15:11)+'" fill="'+col(b.f)+'" stroke="#fff" stroke-width="3"/><text x="'+b.x+'" y="'+(b.y+4)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Cairo,Tahoma,sans-serif">'+b.f+'</text></g>';
+ });
+ h+='<circle cx="'+ME.x+'" cy="'+ME.y+'" r="8" fill="var(--nile)" stroke="#fff" stroke-width="3"/>';
+ $("svg").innerHTML=h;
+}
+function sheet(){
+ if(cur===null){var n=0;BINS.forEach(function(b,i){if(dist(b)<dist(BINS[n]))n=i});cur=n;map()}
+ var b=BINS[cur],full=b.f>=90;
+ $("sheet").innerHTML='<h2>'+b.n+'</h2><div class="row"><span>على بعد '+dist(b)+' متر</span><span>'+b.id+'</span></div><div class="row"><span>الامتلاء</span><div class="bar"><i style="width:'+b.f+'%;background:'+col(b.f)+'"></i></div><b>'+b.f+'%</b></div><button class="btn" id="open"'+(full?" disabled":"")+'>'+(full?"الباكيت ممتلئ — جرّب أقرب باكيت":"افتح الباكيت بـ QR")+'</button>';
+ var o=$("open");if(o&&!full)o.onclick=scan;
+}
+function draw(){
+ $("pts").textContent=S.pts;$("uses").textContent=S.uses;
+ var p=Math.min(100,Math.round(S.kg/10*100));
+ $("eco").textContent=p+"%";$("ringT").textContent=p+"%";
+ $("arc").setAttribute("stroke-dashoffset",314-314*p/100);
+ $("kg").textContent=S.kg.toFixed(1)+" كجم";$("co2").textContent=S.co2.toFixed(1)+" كجم";
+ $("rwl").innerHTML=RW.map(function(r,i){return '<div class="rw"><div><b>'+r.t+'</b><small>'+r.s+'</small></div><button data-r="'+i+'"'+(S.pts<r.c?" disabled":"")+'>'+r.c+' نقطة</button></div>'}).join("");
+}
+function modal(h){$("box").innerHTML=h;$("modal").classList.add("on")}
+function close(){$("modal").classList.remove("on")}
+function scan(){
+ modal('<h2 style="margin:0">امسح QR على الباكيت</h2><div class="frame"><i></i></div><p class="sub">وجّه الكاميرا ناحية الكود (محاكاة في النسخة التجريبية)</p>');
+ setTimeout(function(){
+  modal('<h2 style="margin:0;color:var(--ok)">الباكيت اتفتح ✓</h2><p class="sub">'+BINS[cur].n+' — اختار نوع اللي رميته</p><div class="types">'+TYPES.map(function(t,i){return '<button data-t="'+i+'">'+t.k+'<small>+'+t.p+'</small></button>'}).join("")+'</div>');
+ },1800);
+}
+document.addEventListener("click",function(e){
+ var el=e.target.closest("[data-i],[data-t],[data-r],[data-v]");
+ if(!el){if(e.target.id==="modal")close();return}
+ if(el.dataset.i!==undefined){cur=+el.dataset.i;map();sheet()}
+ else if(el.dataset.t!==undefined){var t=TYPES[+el.dataset.t];S.pts+=t.p;S.kg+=t.kg;S.co2+=t.c;S.uses++;save();draw();
+  modal('<h2 style="margin:0;color:var(--gold)">+'+t.p+' نقطة</h2><p class="sub">شكراً إنك حافظت على نظافة الدقهلية</p><button class="btn" id="ok">تمام</button>');$("ok").onclick=close}
+ else if(el.dataset.r!==undefined){var r=RW[+el.dataset.r];if(S.pts>=r.c){S.pts-=r.c;save();draw();modal('<h2 style="margin:0">كود الخصم</h2><p style="font-size:26px;font-weight:800;color:var(--gold);margin:10px 0">NZ-'+Math.floor(1000+Math.random()*9000)+'</p><button class="btn" id="ok">تمام</button>');$("ok").onclick=close}}
+ else if(el.dataset.v){document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t===el)});document.querySelectorAll(".view").forEach(function(v){v.classList.remove("on")});$("v-"+el.dataset.v).classList.add("on")}
+});
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.i!==undefined){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+map();sheet();draw();
+</script>
+</body>
+</html>
