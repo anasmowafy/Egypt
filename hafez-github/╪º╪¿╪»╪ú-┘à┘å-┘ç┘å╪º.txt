@@ -1,0 +1,12 @@
+عمل APK لتطبيق حافظ (من غير Android Studio):
+
+1) افتح github.com وسجّل دخول ← New repository ← الاسم hafez ← Create repository.
+2) اضغط "uploading an existing file" وارفع كل الملفات والفولدرات اللي هنا
+   (www و assets وpackage.json وcapacitor.config.json) ← Commit changes.
+3) علشان فولدر .github بيتخفي، اعمله بإيدك:
+   Add file ← Create new file ← في خانة الاسم اكتب بالظبط:
+   .github/workflows/build-apk.yml
+   وانسخ جواه محتوى ملف "انسخ-ده-في-github.yml.txt" ← Commit changes.
+4) افتح تبويب Actions ← Build APK ← Run workflow ← استنى 5 دقايق.
+5) افتح التشغيل الأخضر ← تحت Artifacts اضغط hafez-apk ← فك الضغط ← app-debug.apk.
+6) ابعته للموبايل وثبّته (وافق على "التثبيت من مصدر غير معروف").
